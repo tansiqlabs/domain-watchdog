@@ -65,8 +65,9 @@ def send_telegram_message(message: str) -> None:
         response = post_json(url, payload)
         response.raise_for_status()
         print("Telegram message sent successfully.")
-    except requests.RequestException as exc:
-        print(f"Failed to send Telegram message: {exc}")
+    except requests.RequestException:
+        # Provider exceptions can include sensitive request information.
+        print("Failed to send Telegram message.")
 
 
 def send_discord_webhook(message: str) -> None:
@@ -74,8 +75,9 @@ def send_discord_webhook(message: str) -> None:
         response = post_json(DISCORD_WEBHOOK_URL, {"content": message})
         response.raise_for_status()
         print("Discord message sent successfully.")
-    except requests.RequestException as exc:
-        print(f"Failed to send Discord message: {exc}")
+    except requests.RequestException:
+        # Provider exceptions can include sensitive request information.
+        print("Failed to send Discord message.")
 
 
 def send_slack_webhook(message: str) -> None:
@@ -83,8 +85,9 @@ def send_slack_webhook(message: str) -> None:
         response = post_json(SLACK_WEBHOOK_URL, {"text": message.replace('**', '*')})
         response.raise_for_status()
         print("Slack message sent successfully.")
-    except requests.RequestException as exc:
-        print(f"Failed to send Slack message: {exc}")
+    except requests.RequestException:
+        # Provider exceptions can include sensitive request information.
+        print("Failed to send Slack message.")
 
 
 def send_notification(message: str) -> None:
